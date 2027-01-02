@@ -52,7 +52,7 @@ export const getRestaurants = async (
     const limitNumber = Number(limit);
 
     const restaurants = await Restaurant.find(query)
-      .populate("owner", "name email")
+      .populate("owner", "name")
       .sort({ createdAt: -1 })
       .skip((pageNumber - 1) * limitNumber)
       .limit(limitNumber);
@@ -121,7 +121,7 @@ export const getSlugsRestaurants = async (
     const restaurant = await Restaurant.findOne({
       slug,
       status: "approved",
-    }).populate("owner", "name email");
+    }).populate("owner", "name");
 
     if (!restaurant) {
       res.status(404).json({
@@ -183,7 +183,7 @@ export const getRestaurantBookings = async (
         $in: ["pending", "confirmed"],
       },
     })
-      .populate("user", "name email")
+      .select("timeSlot guests status bookingDate")
       .sort({ timeSlot: 1 });
 
     res.status(200).json({

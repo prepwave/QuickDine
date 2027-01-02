@@ -29,13 +29,16 @@ export const registerUser = async (req: Request, res: Response): Promise<void> =
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(password, salt)
 
+        // Never allow self-registration as admin; only "user" or "owner" may register
+        const safeRole = role === "owner" ? "owner" : "user";
+
         // creat user
         const user = await User.create({
             name,
             email,
             password: hashedPassword,
             phone,
-            role,
+            role: safeRole,
         })
 
         if(user){

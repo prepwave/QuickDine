@@ -2,8 +2,6 @@ import { Response } from "express";
 import { AuthRequest } from "../middlewares/auth.js";
 import Restaurant from "../models/Restaurants.js";
 import cloudinary from "../config/cloudinary.js";
-console.log("Cloudinary Config:");
-console.log(cloudinary.config());
 import Booking from "../models/Booking.js";
 
 // Helper Function to upload buffer to cloudinary
@@ -101,10 +99,6 @@ export const createRestaurant = async (
   res: Response
 ): Promise<void> => {
   try {
-     console.log("========== CREATE RESTAURANT ==========");
-    console.log("req.user =", req.user);
-    console.log("req.file =", req.file);
-    console.log("req.body =", req.body);
 
 
     
@@ -145,8 +139,6 @@ export const createRestaurant = async (
       availableSlots,
       totalSeats,
     } = req.body;
-    console.log(req.file);
-    console.log(req.body);
     const slug = name
       .toLowerCase()
       .trim()
